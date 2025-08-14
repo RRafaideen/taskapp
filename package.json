@@ -1,0 +1,16 @@
+{
+	"name": "microapp",
+	"type": "module",
+	"scripts": {
+		"start": "node --experimental-transform-types src/Main.ts --start --server-host 0.0.0.0 --server-port 3000 --db-file microapp",
+		"start:docker": "docker run --rm -v \"$PWD\":/home/app -w /home/app -u node:node -p 3000:3000 node:slim npm run start",
+		"start:dev:docker": "docker run --rm -v \"$PWD\":/home/app -w /home/app -u node:node -p 3000:3000 node:slim npm run start:dev",
+		"start:dev": "node --no-warnings --experimental-transform-types --watch src/Main.ts --start --db-file microapp.db --fake-data",
+		"test": "node --no-warnings --experimental-transform-types --test",
+		"test:docker": "docker run --rm -v \"$PWD\":/home/app -w /home/app -u node:node node:slim npm run test",
+		"test:watch": "node --watch --no-warnings --experimental-transform-types --test"
+	},
+	"devDependencies": {
+		"@types/node": "^24.2.1"
+	}
+}
